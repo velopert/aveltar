@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aveltar — A face for every seed</title>
+    <meta
+      name="description"
+      content="Generate playful SVG avatars from a string. Explore 48 characters and 60 palettes, then download an avatar or copy the code."
+    />
+    <meta name="theme-color" content="#fbfaf6" />
+    <link rel="canonical" href="https://aveltar.pages.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Aveltar" />
+    <meta property="og:url" content="https://aveltar.pages.dev/" />
+    <meta property="og:title" content="Aveltar — A face for every seed" />
+    <meta property="og:description" content="Turn any string into a playful SVG avatar. Try 48 characters and 60 palettes in the playground." />
+    <meta property="og:image" content="https://aveltar.pages.dev/og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Aveltar — A face for every seed. Nine illustrated avatars including a tiger, a cat and a strawberry." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Aveltar — A face for every seed" />
+    <meta name="twitter:description" content="Turn any string into a playful SVG avatar. Try 48 characters and 60 palettes in the playground." />
+    <meta name="twitter:image" content="https://aveltar.pages.dev/og.png" />
+    <meta name="twitter:image:alt" content="Aveltar and nine illustrated avatars in a colorful grid." />
+    <link rel="icon" href="__ICON__" />
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="brand" href="#home" aria-label="Aveltar"
+          ><span class="logo"><!--LOGO--></span>aveltar</a
+        >
+        <nav>
+          <a href="#playground" data-ko="플레이그라운드">Playground</a>
+          <a href="#docs" data-ko="사용법">Docs</a>
+          <button id="lang" aria-label="한국어" data-label-ko="English">
+            <span data-icon="lang"></span><span data-ko="EN">KO</span>
+          </button>
+          <button id="saved" aria-pressed="false" aria-label="Saved avatars" data-label-ko="보관함">
+            <span data-icon="heart"></span><span data-ko="보관함">Saved</span><span id="count">0</span>
+          </button>
+        </nav>
+      </header>
+      <main>
+        <section id="home">
+          <div class="intro">
+            <h1>
+              <span data-ko="시드 하나,">A face for</span><br /><span data-ko="나만의 ">every </span
+              ><span class="accent"
+                ><span data-ko="얼굴.">seed.</span
+                ><svg viewBox="0 0 220 25" preserveAspectRatio="none" aria-hidden="true">
+                  <path
+                    d="M5 20Q77 1 213 11Q162 8 68 20"
+                    fill="none"
+                    stroke="#ffbd2f"
+                    stroke-linecap="round"
+                    stroke-width="9"
+                  /></svg
+              ></span>
+            </h1>
+            <p>
+              <span data-ko="문자열 하나로 나만의 SVG 아바타를 만들어요."
+                >Turn any string into a playful SVG avatar.</span
+              ><br /><span data-ko="캐릭터 48종, 색 조합 60가지, 의존성은 0개."
+                >48 characters, 60 palettes, zero dependencies.</span
+              >
+            </p>
+            <div class="cta">
+              <button class="install" aria-label="Copy npm install command" data-label-ko="설치 명령어 복사">
+                <span aria-hidden="true">$</span>npm i aveltar<span data-icon="copy"></span>
+              </button>
+              <a href="#playground" class="try"
+                ><span data-ko="직접 해보기">Try it out</span><span data-icon="down"></span
+              ></a>
+            </div>
+          </div>
+          <div class="art">
+            <svg class="spark" viewBox="0 0 78 80" aria-hidden="true">
+              <path
+                d="M40 5Q42 30 64 35Q42 38 39 64Q35 40 16 35Q34 32 40 5Z"
+                fill="#ffce30"
+                stroke="currentColor"
+                stroke-width="4"
+                stroke-linejoin="round"
+              />
+              <path d="M12 49Q13 61 25 64Q14 67 12 79Q11 67 0 64Q10 62 12 49Z" />
+            </svg>
+            <div id="mosaic"></div>
+            <svg class="rays" viewBox="0 0 50 52" aria-hidden="true">
+              <path
+                d="M10 3L4 22M36 12L19 29M44 40L28 42"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-width="6"
+              />
+            </svg>
+          </div>
+        </section>
+        <section id="playground">
+          <div class="bar">
+            <h2 id="title">Playground</h2>
+            <div class="actions">
+              <form id="seedForm">
+                <label for="seed" data-icon="hash"></label
+                ><input
+                  id="seed"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="Enter a seed"
+                  maxlength="160"
+                  aria-label="Enter a seed"
+                  data-label-ko="시드 입력"
+                  required
+                />
+                <button
+                  type="submit"
+                  data-icon="right"
+                  aria-label="Generate from seed"
+                  data-label-ko="시드로 만들기"
+                ></button>
+              </form>
+              <div class="switch" role="group" aria-label="Shape" data-label-ko="모양">
+                <button
+                  aria-pressed="true"
+                  data-icon="square"
+                  aria-label="Square"
+                  data-label-ko="사각형"
+                ></button>
+                <button
+                  aria-pressed="false"
+                  data-icon="circle"
+                  aria-label="Circle"
+                  data-label-ko="원형"
+                ></button>
+              </div>
+              <button id="shuffle" class="primary"></button>
+            </div>
+          </div>
+          <div id="grid"></div>
+          <div id="empty" hidden>
+            <div id="emptyArt"></div>
+            <h3 data-ko="보관함이 비어 있어요">No saved avatars yet</h3>
+            <p data-ko="마음에 드는 아바타에 하트를 눌러 보세요.">
+              Tap a heart to keep an avatar in this browser.
+            </p>
+            <button class="primary" id="back" data-ko="돌아가기">Back to playground</button>
+          </div>
+          <div class="history flex">
+            <button id="prev" data-icon="left" aria-label="Previous batch" data-label-ko="이전 조합"></button
+            ><span id="page"></span
+            ><button id="next" data-icon="right" aria-label="Next batch" data-label-ko="다음 조합"></button>
+          </div>
+        </section>
+        <section id="docs">
+          <div class="introDocs">
+            <h2 data-ko="사용법">Quick start</h2>
+            <p
+              data-ko="같은 시드와 옵션은 같은 얼굴을 만들어요. 브라우저, 서버, 빌드 과정 어디서든 사용할 수 있어요."
+            >
+              The same seed and options always give you the same face. Use it in the browser, on the server,
+              or at build time.
+            </p>
+            <button class="install" aria-label="Copy npm install command" data-label-ko="설치 명령어 복사">
+              <span aria-hidden="true">$</span>npm i aveltar<span data-icon="copy"></span>
+            </button>
+          </div>
+          <div class="codebox">
+            <div class="codebar">
+              <div id="tabs">
+                <button aria-pressed="true">JavaScript</button><button aria-pressed="false">React</button
+                ><button aria-pressed="false" data-ko="SVG 저장">Save SVG</button
+                ><button aria-pressed="false">Node.js</button>
+              </div>
+              <button
+                id="copyExample"
+                data-icon="copy"
+                aria-label="Copy example"
+                data-label-ko="예제 복사"
+              ></button>
+            </div>
+            <pre><code id="example"></code></pre>
+          </div>
+          <div id="reference">
+            <details>
+              <summary>createAvatar(seed, options?)</summary>
+              <p
+                data-ko="문자열을 넣어 아바타를 만들어요. size는 1~8192 사이 정수이며 기본값은 1024예요. shape은 'square' 또는 'circle'로 지정할 수 있어요. character와 palette로 캐릭터와 색을 고정할 수 있어요."
+              >
+                Pass a string and optionally set size (1–8192, default 1024), shape ('square' or 'circle'),
+                character and palette. Use .toSvg() for markup or .toDataUri() for an image source.
+              </p>
+              <code>createAvatar('ada', { character: 'tiger', shape: 'circle' }).toSvg()</code>
+            </details>
+            <details>
+              <summary data-ko="SVG 파일로 저장하기">Save an SVG file</summary>
+              <p data-ko="아바타를 누르고 SVG 버튼을 선택하면 파일로 저장돼요. 위의 SVG 저장 탭에는 브라우저에서 다운로드 링크를 만드는 예제가, Node.js 탭에는 파일로 쓰는 예제가 있어요.">
+                Pick a portrait and click SVG to save it. See the Save SVG tab for a browser download link or the Node.js tab to write a file.
+              </p>
+              <code>await writeFile('avatar.svg', avatar.toSvg())</code>
+            </details>
+            <details>
+              <summary data-ko="업데이트 후에도 같은 얼굴 유지하기">Keep the same face after upgrades</summary>
+              <p data-ko="생성 규칙의 기본값은 v1이에요. 패키지를 업데이트해도 새 규칙은 직접 선택할 때만 적용돼요. 시드와 버전, 색상 등 선택한 옵션을 함께 보관하세요. 원본 파일이 필요하면 SVG로 저장하세요.">
+                The generator defaults to v1. New generators require opt-in. Store the seed, version and selected options together. Save the SVG to preserve the exact file.
+              </p>
+              <code>createAvatar('ada', { version: 'v1' })</code>
+            </details>
+            <details>
+              <summary>createBatch(seed, count?, options?)</summary>
+              <p
+                data-ko="한 번에 최대 48종을 중복 없이 만들어요. 기본 15개이며 exclude로 제외할 캐릭터를 정할 수 있어요."
+              >
+                Generate up to 48 distinct characters. The default is 15. Exclude characters by name and use
+                the same shape and size across the set.
+              </p>
+              <code>createBatch('team', 6, { exclude: ['cat'] }).map(a =&gt; a.toDataUri())</code>
+            </details>
+            <details>
+              <summary>characters &amp; palettesFor(character)</summary>
+              <p
+                data-ko="characters는 캐릭터 이름 목록, palettesFor는 해당 캐릭터에 어울리는 색 조합 목록이에요."
+              >
+                Use characters to list every name, then get the palettes available to a specific character.
+              </p>
+              <code>palettesFor('fox').map(p =&gt; p.id)</code>
+            </details>
+            <details>
+              <summary>avatar.with(options) &amp; avatar.variations(key?)</summary>
+              <p
+                data-ko="with는 표정과 소품을 유지하면서 크기, 모양, 색 조합을 바꿔요. variations는 캐릭터와 색을 유지한 채 다른 모습 네 가지를 만들어요."
+              >
+                Resize, crop or recolor without changing the expression. Generate four alternate looks with
+                the same character and palette.
+              </p>
+              <code>createAvatar('kai').with({ size: 64 }).variations('take-2')</code>
+            </details>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <a href="#home" class="brand"
+          ><span class="logo"><!--LOGO--></span>aveltar</a
+        >
+        <span class="links">
+          <a href="https://github.com/velopert/aveltar">GitHub</a> ·
+          <a href="https://www.npmjs.com/package/aveltar">npm v__VERSION__</a> ·
+          <a href="https://github.com/velopert/aveltar/blob/main/LICENSE">MIT</a>
+        </span>
+        <span>Made by <a href="https://github.com/velopert">velopert</a></span>
+      </footer>
+    </div>
+    <dialog id="detail" aria-labelledby="name">
+      <div class="modalLayout">
+        <div class="compare">
+          <div class="hero"></div>
+          <div class="variants">
+            <div id="choices" role="group" aria-label="Variations" data-label-ko="다른 모습"></div>
+            <button
+              id="mix"
+              aria-label="More variations"
+              data-label-ko="다른 모습 뽑기"
+              data-icon="mix"
+            ></button>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="head flex">
+            <h3 id="name"></h3>
+            <button class="heart" data-icon="heart" aria-label="Save"></button
+            ><button
+              class="close"
+              data-icon="close"
+              aria-label="Close"
+              data-label-ko="닫기"
+              autofocus
+            ></button>
+          </div>
+          <button id="copy" class="code" aria-label="Copy seed" data-label-ko="시드 복사">
+            <span id="codeTxt"></span><span data-icon="copy"></span>
+          </button>
+          <p class="label" data-ko="색 조합">Palette</p>
+          <div class="options"></div>
+          <p class="label" data-ko="프로필 미리보기">Profile sizes</p>
+          <div class="samples"></div>
+          <div class="export">
+            <button class="primary" id="png"><span data-icon="download"></span>PNG</button
+            ><button class="pill" id="svg">SVG</button
+            ><button
+              class="pill"
+              data-icon="code"
+              id="snippet"
+              aria-label="Copy JavaScript"
+              data-label-ko="자바스크립트 코드 복사"
+            ></button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <div id="note" role="status"></div>
+    <script>
+      /*SCRIPT*/
+    </script>
+  </body>
+</html>

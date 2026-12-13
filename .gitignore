@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.types/
+.wrangler/
+.dev.vars*
+public/
+*.tgz
+.DS_Store
+.env
+.env.*
+*.log

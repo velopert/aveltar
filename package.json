@@ -1,0 +1,93 @@
+{
+  "name": "aveltar",
+  "version": "0.1.0",
+  "description": "Deterministic SVG avatars with 48 hand-drawn characters, 60 palettes and zero dependencies.",
+  "author": "velopert",
+  "homepage": "https://aveltar.pages.dev/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/velopert/aveltar.git"
+  },
+  "bugs": {
+    "url": "https://github.com/velopert/aveltar/issues"
+  },
+  "license": "MIT",
+  "keywords": [
+    "avatar",
+    "svg",
+    "profile-picture",
+    "identicon",
+    "generative-art",
+    "seeded",
+    "typescript",
+    "react"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./react": {
+      "import": {
+        "types": "./dist/react.d.ts",
+        "default": "./dist/react.js"
+      },
+      "require": {
+        "types": "./dist/react.d.cts",
+        "default": "./dist/react.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/index.js",
+    "dist/index.cjs",
+    "dist/index.d.ts",
+    "dist/index.d.cts",
+    "dist/react.js",
+    "dist/react.cjs",
+    "dist/react.d.ts",
+    "dist/react.d.cts",
+    "preview.svg"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "tsc && node scripts/build.mjs",
+    "build:site": "npm run build && node scripts/site.mjs",
+    "dev": "node scripts/dev.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "check": "npm test && node scripts/site.mjs && node scripts/smoke.mjs",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run check"
+  },
+  "devDependencies": {
+    "@fontsource-variable/outfit": "^5.2.5",
+    "@types/react": "19.3.3",
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "5.9.3"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  }
+}
