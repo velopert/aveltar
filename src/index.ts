@@ -61,8 +61,9 @@ export interface ImageOptions {
   shape?: Shape
 }
 export type GeneratorVersion = 'v1'
+const latestGenerator: GeneratorVersion = 'v1'
 export interface GeneratorOptions extends ImageOptions {
-  /** Generator identity, independent of the npm package version. Defaults to v1. */
+  /** Defaults to the latest generator in the installed package. Pin 'v1' to keep the original rules. */
   version?: GeneratorVersion
 }
 export interface AvatarOptions extends GeneratorOptions {
@@ -110,8 +111,7 @@ function indexOf(character: Character) {
 export function palettesFor(character: Character): readonly Palette[] {
   return paletteSets[indexOf(character)]
 }
-// Preserve v1 as the default. Future catalogs and drawing rules require explicit opt-in.
-function checkVersion(version: GeneratorVersion = 'v1') {
+function checkVersion(version: GeneratorVersion = latestGenerator) {
   if (version !== 'v1') throw new RangeError('Unsupported generator version')
 }
 function checkSeed(seed: string) {

@@ -14,7 +14,6 @@ test('v1 preserves the original portraits, palette order, groups and variations'
     const options = { shape: i % 2 ? 'circle' : 'square' }
     const seed = 'aveltar-' + i
     const a = createAvatar(seed, { ...options, version: 'v1' })
-    assert.equal(a.toSvg(), createAvatar(seed, options).toSvg())
     add(a)
   }
   for (const character of characters) {
@@ -23,8 +22,15 @@ test('v1 preserves the original portraits, palette order, groups and variations'
     }
   }
   createBatch('team', 48, { version: 'v1' }).forEach(add)
-  createAvatar('fox').variations().forEach(add)
+  createAvatar('fox', { version: 'v1' }).variations().forEach(add)
   assert.equal(hash.digest('hex'), '3fc12ec4c1e82a21d73f2ce2ae10a2b04e4dd5a511c9d98a22ca5db5c3db5135')
+})
+
+test('omitting version uses the latest generator shipped with this release', () => {
+  const latest = 'v1'
+  assert.equal(createAvatar('ada').version, latest)
+  assert.ok(createBatch('team', 4).every((a) => a.version === latest))
+  assert.equal(createAvatar('ada').toSvg(), createAvatar('ada', { version: latest }).toSvg())
 })
 
 test('unknown versions never silently fall back', () => {

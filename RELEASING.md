@@ -15,7 +15,7 @@ npm publish --dry-run --access public
 
 Inspect the tarball list. It should contain only the manifest, README, MIT license, preview SVG and eight dist files for the core and React entry points. The browser page, tests, build scripts and font stay out of the package.
 
-Preserve the v1 default and the reference digest in `test/version.test.mjs`. If the test changes, investigate the difference before releasing. Introduce new catalogs or drawing rules under an opt-in generator version and keep the v1 implementation available.
+Preserve the v1 implementation and the reference digest in `test/version.test.mjs`. Introduce new catalogs or drawing rules under a new generator version. Update the default and its separate test when shipping a new generator. Document the change for users who omit `version`.
 
 Check that the package name and version are still available. For the first release a registry 404 may simply mean the name is unregistered. Verify the npm account, package author and license before publishing.
 

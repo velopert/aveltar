@@ -46,7 +46,7 @@ const nameOf = (a) =>
     ? species[characters.indexOf(a.character)][0]
     : a.character[0].toUpperCase() + a.character.slice(1).replace('-', ' ')
 const press = (btn, on) => btn.setAttribute('aria-pressed', String(on))
-const profile = (a) => ({ seed: a.seed, character: a.character, palette: a.palette.id })
+const profile = (a) => ({ seed: a.seed, version: a.version, character: a.character, palette: a.palette.id })
 const id = (a) => JSON.stringify(profile(a))
 const liked = (a) => saved.some((t) => id(t) === id(a))
 const label = (el, text) => {
@@ -65,8 +65,8 @@ try {
   ko = local('aveltar.lang') === 'ko'
   for (const item of JSON.parse(local(stored) || '[]')) {
     try {
-      const { seed, character, palette } = item
-      saved.push(createAvatar(seed, { character, palette }))
+      const { seed, version = 'v1', character, palette } = item
+      saved.push(createAvatar(seed, { version, character, palette }))
     } catch {}
   }
 } catch {}
@@ -325,7 +325,7 @@ $('#snippet').onclick = () =>
   copy(
     "import { createAvatar } from 'aveltar'\n\nconst avatar = createAvatar(" +
       JSON.stringify(current.seed) +
-      ", {\n  version: 'v1',\n  character: '" +
+      ", {\n  version: '" + current.version + "',\n  character: '" +
       current.character +
       "',\n  palette: " +
       current.palette.id +
@@ -375,7 +375,7 @@ async function download(a, format) {
 $('#png').onclick = () => download(current, 'png')
 $('#svg').onclick = () => download(current, 'svg')
 const examples = [
-  "import { createAvatar } from 'aveltar'\n\nconst avatar = createAvatar('ada', {\n  shape: 'circle', size: 128\n})\n\ndocument.querySelector('img').src = avatar.toDataUri()",
+  "import { createAvatar } from 'aveltar'\n\nconst avatar = createAvatar('ada', {\n  version: 'v1', shape: 'circle', size: 128\n})\n\ndocument.querySelector('img').src = avatar.toDataUri()",
   "import { Avatar } from 'aveltar/react'\n\nexport function Profile({ id, name }) {\n  return (\n    <Avatar seed={id} version=\"v1\" size={48}\n      shape=\"circle\" aria-label={name} />\n  )\n}",
   "import { createAvatar } from 'aveltar'\n\nconst avatar = createAvatar('ada')\nconst link = document.createElement('a')\nlink.href = avatar.toDataUri()\nlink.download = 'avatar.svg'\nlink.textContent = 'Download SVG'\ndocument.body.append(link)",
   `// npm install aveltar sharp
