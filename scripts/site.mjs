@@ -2,6 +2,12 @@ import { build } from 'esbuild'
 import { readFile, writeFile, mkdir, copyFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
+const arrow = '<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg>'
+const projectLinks = `<div class="project-links">
+  <a href="https://www.npmjs.com/package/aveltar" target="_blank" rel="noopener noreferrer">npm${arrow}</a>
+  <a href="https://github.com/velopert/aveltar" target="_blank" rel="noopener noreferrer">GitHub${arrow}</a>
+</div>`
+
 export async function site() {
   const read = (file) => readFile(file, 'utf8')
   const font = 'node_modules/@fontsource-variable/outfit/'
@@ -23,6 +29,7 @@ export async function site() {
     }),
   ])
   return template
+    .replaceAll('<!--PROJECT_LINKS-->', projectLinks)
     .replaceAll('<!--LOGO-->', () => mark)
     .replaceAll('__VERSION__', JSON.parse(pkg).version)
     .replace('__ICON__', 'data:image/svg+xml,' + encodeURIComponent(mark))

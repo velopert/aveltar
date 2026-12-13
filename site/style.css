@@ -787,8 +787,26 @@ nav {
   font-weight: 550;
 }
 nav a:hover,
+.project-links a:hover,
 .try:hover {
   color: var(--purple);
+}
+.project-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  font-weight: 550;
+}
+.project-links a {
+  gap: 5px;
+  min-height: 40px;
+}
+.project-links svg {
+  width: 13px;
+  color: var(--purple);
+}
+.intro .project-links {
+  display: none;
 }
 #lang {
   font-size: 14px;
@@ -1158,6 +1176,10 @@ footer span a:hover {
   word-break: keep-all;
 }
 @media (max-width: 1050px) {
+  nav,
+  .project-links {
+    gap: 19px;
+  }
   #home {
     padding-right: 1%;
     grid-template-columns: 1.23fr 1fr;
@@ -1197,7 +1219,11 @@ footer span a:hover {
     padding: 0 4.5%;
   }
   nav {
-    gap: 21px;
+    gap: 15px;
+    font-size: 15px;
+  }
+  .project-links {
+    gap: 15px;
   }
   .brand {
     font-size: 30px;
@@ -1232,9 +1258,16 @@ footer span a:hover {
   nav {
     gap: 18px;
   }
-  nav a:first-child,
+  nav > a:first-child,
+  nav .project-links,
   #saved > span:nth-child(2) {
     display: none;
+  }
+  .intro .project-links {
+    display: inline-flex;
+    gap: 26px;
+    font-size: 15px;
+    margin: 12px 0 -12px;
   }
   #saved {
     padding: 0 12px;
