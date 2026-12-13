@@ -199,11 +199,12 @@
               <code>createAvatar('ada', { character: 'tiger', shape: 'circle' }).toSvg()</code>
             </details>
             <details>
-              <summary data-ko="SVG 파일로 저장하기">Save an SVG file</summary>
-              <p data-ko="아바타를 누르고 SVG 버튼을 선택하면 파일로 저장돼요. 위의 SVG 저장 탭에는 브라우저에서 다운로드 링크를 만드는 예제가, Node.js 탭에는 파일로 쓰는 예제가 있어요.">
-                Pick a portrait and click SVG to save it. See the Save SVG tab for a browser download link or the Node.js tab to write a file.
+              <summary data-ko="Node.js에서 SVG와 PNG로 저장하기">Save SVG and PNG files in Node.js</summary>
+              <p data-ko="Node.js 탭의 예제를 save.mjs로 저장하고 npm install aveltar sharp를 실행한 뒤 node save.mjs를 실행하세요. 같은 얼굴이 avatar.svg와 투명 모서리가 있는 512 × 512 PNG로 저장돼요. SVG만 필요하면 sharp를 가져오는 줄과 마지막 줄을 빼면 돼요.">
+                Copy the Node.js example into save.mjs. Run npm install aveltar sharp, then node save.mjs to write avatar.svg and a 512 × 512 PNG with transparent corners. For SVG alone, skip the sharp import and the last line.
               </p>
-              <code>await writeFile('avatar.svg', avatar.toSvg())</code>
+              <code>await writeFile('avatar.svg', svg)</code>
+              <code>await sharp(Buffer.from(svg)).png().toFile('avatar.png')</code>
             </details>
             <details>
               <summary data-ko="업데이트 후에도 같은 얼굴 유지하기">Keep the same face after upgrades</summary>

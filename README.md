@@ -56,9 +56,9 @@ document.body.append(image)
 
 If your content security policy disallows data URLs for images, serve the SVG from your own endpoint or write it to a file.
 
-## Save an SVG file
+## Save SVG and PNG files
 
-In the playground, select a portrait and click **SVG** to download it with the current colors and shape.
+In the [playground](https://aveltar.pages.dev/#playground), select a portrait and click **SVG** or **PNG** to download it with the current colors and shape.
 
 ### Browser download
 
@@ -75,15 +75,15 @@ link.textContent = 'Download SVG'
 document.body.append(link)
 ```
 
-### Node.js file
+### Node.js · Save as SVG
 
-Use `toSvg()` to write the raw SVG markup to `avatar.svg` in the current working directory. This replaces an existing file with the same name.
+Save the example as `save.mjs` and run `node save.mjs`. Each Node.js example writes to the current directory and replaces files with the same name. SVG export only needs Aveltar and Node.js.
 
 ```js
 import { writeFile } from 'node:fs/promises'
 import { createAvatar } from 'aveltar'
 
-const avatar = createAvatar('ada')
+const avatar = createAvatar('ada', { size: 512, shape: 'circle' })
 await writeFile('avatar.svg', avatar.toSvg())
 ```
 
@@ -94,6 +94,36 @@ const { createAvatar } = require('aveltar')
 const { writeFileSync } = require('node:fs')
 
 writeFileSync('avatar.svg', createAvatar('ada').toSvg())
+```
+
+### Node.js · Save as PNG
+
+Install [sharp](https://sharp.pixelplumbing.com/) in your app to render the SVG as pixels.
+
+```sh
+npm install aveltar sharp
+```
+
+```js
+import { createAvatar } from 'aveltar'
+import sharp from 'sharp'
+
+const avatar = createAvatar('ada', { size: 512, shape: 'circle' })
+await sharp(Buffer.from(avatar.toSvg())).png().toFile('avatar.png')
+```
+
+The PNG is 512 × 512 with transparent corners. Use `shape: 'square'` for a full background. Pass the raw SVG from `toSvg()` to `Buffer.from()`.
+
+### Node.js · Save both from one seed
+
+```js
+import { writeFile } from 'node:fs/promises'
+import { createAvatar } from 'aveltar'
+import sharp from 'sharp'
+
+const svg = createAvatar('ada', { size: 512, shape: 'circle' }).toSvg()
+await writeFile('avatar.svg', svg)
+await sharp(Buffer.from(svg)).png().toFile('avatar.png')
 ```
 
 ## Pick a character and recolor it

@@ -378,7 +378,17 @@ const examples = [
   "import { createAvatar } from 'aveltar'\n\nconst avatar = createAvatar('ada', {\n  shape: 'circle', size: 128\n})\n\ndocument.querySelector('img').src = avatar.toDataUri()",
   "import { Avatar } from 'aveltar/react'\n\nexport function Profile({ id, name }) {\n  return (\n    <Avatar seed={id} version=\"v1\" size={48}\n      shape=\"circle\" aria-label={name} />\n  )\n}",
   "import { createAvatar } from 'aveltar'\n\nconst avatar = createAvatar('ada')\nconst link = document.createElement('a')\nlink.href = avatar.toDataUri()\nlink.download = 'avatar.svg'\nlink.textContent = 'Download SVG'\ndocument.body.append(link)",
-  "import { writeFile } from 'node:fs/promises'\nimport { createAvatar } from 'aveltar'\n\nconst avatar = createAvatar('ada')\nawait writeFile('avatar.svg', avatar.toSvg())",
+  `// npm install aveltar sharp
+import { writeFile } from 'node:fs/promises'
+import { createAvatar } from 'aveltar'
+import sharp from 'sharp'
+
+const svg = createAvatar('ada', {
+  size: 512, shape: 'circle'
+}).toSvg()
+
+await writeFile('avatar.svg', svg)
+await sharp(Buffer.from(svg)).png().toFile('avatar.png')`,
 ]
 function example(i) {
   Array.from($('#tabs').children).forEach((btn, j) => press(btn, i === j))
